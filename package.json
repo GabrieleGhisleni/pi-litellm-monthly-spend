@@ -1,0 +1,20 @@
+{
+  "name": "pi-litellm-monthly-spend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Show month-to-date LiteLLM user spend in Pi",
+  "files": ["index.ts", "README.md"],
+  "keywords": [
+    "pi-package"
+  ],
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-tui": "*"
+  },
+  "pi": {
+    "extensions": [
+      "./index.ts"
+    ]
+  }
+}
