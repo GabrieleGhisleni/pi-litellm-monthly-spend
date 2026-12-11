@@ -120,7 +120,7 @@ export default function (pi: ExtensionAPI) {
         return {
           render(width) {
             if (width <= 0) return [];
-            const label = theme.fg("accent", "Vibecoding · mese UTC: ");
+            const label = theme.fg("accent", "LiteLLM · spesa mensile (UTC): ");
             const value = theme.fg(warning ? "warning" : "muted", message);
             return [truncateToWidth(label + value, width)];
           },
@@ -174,7 +174,7 @@ export default function (pi: ExtensionAPI) {
     if (!owner || configuring) return;
     configuring = true;
     try {
-      const url = await ctx.ui.input("Origine HTTPS del gateway LiteLLM", config?.origin ?? "https://vibecoding.spaziodati.eu");
+      const url = await ctx.ui.input("Origine HTTPS del gateway LiteLLM", config?.origin ?? "https://litellm.example.com");
       if (url === undefined || owner.signal.aborted) return;
       const origin = gatewayOrigin(url);
       const apiKey = (await promptKey(ctx))?.trim();
@@ -206,7 +206,7 @@ export default function (pi: ExtensionAPI) {
     try {
       config = await loadConfig(configPath);
     } catch {
-      ctx.ui.notify("Configurazione Vibecoding non leggibile; usa /vibecoding-spend setup", "warning");
+      ctx.ui.notify("Configurazione LiteLLM non leggibile; usa /vibecoding-spend setup", "warning");
     }
     if (!config && event.reason === "startup") await setup(ctx);
     else if (!config) update?.("configura con /vibecoding-spend setup", true);
